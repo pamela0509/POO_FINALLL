@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
     <link rel="stylesheet" href="./css/profesor.css">
+    <link rel="stylesheet" href="./css/auth-buttons.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
@@ -18,91 +19,115 @@
 </head>
 
 <body>
-    <header>
-        <nav class="navbar navbar-expand-lg fixed-top">
-            <div class="container">
-                <a class="navbar-brand d-flex align-items-center" href="./index.html">
-                    <img src="./img/logo.png" alt="Logo" class="logo-circular me-2">
-                    <span class="brand-text">Cursos Tech Work</span>
-                </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
-                    aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
-                        <li class="nav-item"><a class="nav-link" href="./index.html">Inicio</a></li>
-                        <li class="nav-item"><a class="nav-link" href="./cursos.html">Cursos</a></li>
-                        <li class="nav-item"><a class="nav-link" href="https://app.daily.dev/" target="_blank">Blog</a>
-                        </li>
-                        <li class="nav-item"><a class="nav-link" href="./contacto.html">Contacto</a></li>
-                        <!-- Panel Admin (visible solo para administradores) -->
-                        <li class="nav-item nav-item-admin" style="display: none;">
-                            <a class="nav-link" href="admin.html">Panel Admin</a>
-                        </li>
-
-                        <!-- Enlace a Perfil (visible para todos los usuarios logueados) -->
-                        <li class="nav-item nav-item-perfil" style="display: none;">
-                            <a class="nav-link" href="perfil.html">Mi Perfil</a>
-                        </li>
-                        <!-- Panel Profesor (Nuevo) -->
-                        <li class="nav-item nav-item-profesor" style="display: none;">
-                            <a class="nav-link" href="profesor.html">Panel Prof</a>
-                        </li>
-                        <!-- Carrito -->
-                        <div class="ms-3 position-relative">
-                            <button class="btn btn-outline-light position-relative" id="btn-carrito">
-                                <i class="bi bi-cart3"></i>
-                                <span
-                                    class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
-                                    id="contador">
-                                    0
-                                </span>
-                            </button>
-                            <div id="carrito-lista" class="dropdown-menu dropdown-menu-end p-3"
-                                style="min-width: 250px;">
-                                <p class="text-center fw-bold mb-2">Cursos en el carrito:</p>
-                                <ul class="list-unstyled mb-2" id="carrito-items"></ul>
-                                <div class="d-grid mt-3">
-                                    <a href="./metodopago.html" id="btn-pago" class="btn btn-primary"
-                                        style="display: none;">
-                                        Realizar pago
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </ul>
-                    <form class="d-flex">
-                        <button class="btn btn-inicio" type="button" onclick="window.location.href='login.html'">Cerrar
-                            Sesión</button>
-                    </form>
-                </div>
-            </div>
-        </nav>
-    </header>
     <div class="container">
         <div class="container mt-5">
-            <h2 class="mb-4">Grupos y Alumnos</h2>
+            <!-- Botón de Cerrar Sesión -->
+            <div class="d-flex justify-content-end mb-4">
+                <button class="btn btn-danger btn-lg" onclick="cerrarSesion()">
+                    <i class="bi bi-box-arrow-right me-2"></i>
+                    Cerrar Sesión
+                </button>
+            </div>
+            
+            <h2 class="mb-4">Grupos y Alumnos de Julian Martínez</h2>
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <div class="card stats-card alumnos-card">
+                        <div class="card-body text-center">
+                            <div class="stats-icon">
+                                <i class="bi bi-people-fill"></i>
+                            </div>
+                            <h5 class="card-title">Total de Alumnos</h5>
+                            <h2 class="display-4 stats-number">10</h2>
+                            <p class="stats-description">Estudiantes activos</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card stats-card cursos-card">
+                        <div class="card-body text-center">
+                            <div class="stats-icon">
+                                <i class="bi bi-book-fill"></i>
+                            </div>
+                            <h5 class="card-title">Cursos Impartidos</h5>
+                            <h2 class="display-4 stats-number">2</h2>
+                            <p class="stats-description">Programas activos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
             <div class="container mt-5">
-                <table class="table table-striped">
+                <table class="table table-striped" id="tabla-alumnos-julian">
                     <thead class="table-dark">
                         <tr>
                             <th scope="col">Curso</th>
                             <th scope="col">Alumno</th>
                             <th scope="col">Email</th>
+                            <th scope="col">Estado</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td>Ciberseguridad</td>
-                            <td>Frida Sofía Escamilla Olguín</td>
+                            <td><span class="badge bg-info">Ciberseguridad</span></td>
+                            <td>Frida Sofia Escamilla Olguín</td>
                             <td>sofiaescamilla@gmail.com</td>
+                            <td><span class="badge bg-success">Activo</span></td>
                         </tr>
                         <tr>
-                            <td>Piensa como programador</td>
+                            <td><span class="badge bg-warning">Piensa como programador</span></td>
                             <td>Pamela Ruíz Velasco</td>
                             <td>pamelaruiz@gmail.com</td>
+                            <td><span class="badge bg-success">Activo</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge bg-warning">Piensa como programador</span></td>
+                            <td>Ana García Mendoza</td>
+                            <td>anagarcia@gmail.com</td>
+                            <td><span class="badge bg-success">Activo</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge bg-info">Ciberseguridad</span></td>
+                            <td>Carlos Hernández Silva</td>
+                            <td>carloshernandez@gmail.com</td>
+                            <td><span class="badge bg-success">Activo</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge bg-info">Ciberseguridad</span></td>
+                            <td>Luis Fernando Morales</td>
+                            <td>luismorales@gmail.com</td>
+                            <td><span class="badge bg-success">Activo</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge bg-warning">Piensa como programador</span></td>
+                            <td>Carmen Rodríguez Vega</td>
+                            <td>carmenrodriguez@gmail.com</td>
+                            <td><span class="badge bg-success">Activo</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge bg-warning">Piensa como programador</span></td>
+                            <td>Valentina Castro Luna</td>
+                            <td>valentinacastro@gmail.com</td>
+                            <td><span class="badge bg-success">Activo</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge bg-info">Ciberseguridad</span></td>
+                            <td>Roberto Jiménez Díaz</td>
+                            <td>robertojimenez@gmail.com</td>
+                            <td><span class="badge bg-success">Activo</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge bg-warning">Piensa como programador</span></td>
+                            <td>Miguel Ángel Sánchez</td>
+                            <td>miguelsanchez@gmail.com</td>
+                            <td><span class="badge bg-success">Activo</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge bg-info">Ciberseguridad</span></td>
+                            <td>Daniela Flores Ortiz</td>
+                            <td>danielaflores@gmail.com</td>
+                            <td><span class="badge bg-success">Activo</span></td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
@@ -120,6 +145,7 @@
             duration: 1000
         });
     </script>
+    <script src="./js/mockData.js"></script>
     <script src="./js/auth.js"></script>
     <script src="./js/profesor.js"></script>
 </body>

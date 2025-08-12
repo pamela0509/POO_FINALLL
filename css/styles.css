@@ -206,7 +206,7 @@ body {
 main {
   display: flex;
   flex-direction: column;
-  padding-top: 9rem;
+  padding-top: 7rem;
 }
 
 .btn-inscr,
@@ -298,22 +298,25 @@ main {
   max-width: 700px;
   margin: 1rem auto;
 }
-
+.img-fluid{
+  padding-left: 3rem;
+}
 /*
-  TARJETAS DE INFORMACIÓN
+  TARJETAS DE INFORMACIÓN (SOLO PARA INDEX)
 */
-.card .card-text,
-.card .bi,
-.card .btn {
+/* Estilos específicos para las tarjetas de la página index */
+body:not(.cursos-page) .card .card-text,
+body:not(.cursos-page) .card .bi,
+body:not(.cursos-page) .card .btn {
   color: white !important;
 }
 
-.card-title.tc {
+body:not(.cursos-page) .card-title.tc {
   padding: 1rem;
   color: #ffffff !important;
 }
 
-.card {
+body:not(.cursos-page) .card {
   background: var(--light-bg);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -325,12 +328,12 @@ main {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.card:hover {
+body:not(.cursos-page) .card:hover {
   transform: translateY(-5px);
   box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3);
 }
 
-.card-title {
+body:not(.cursos-page) .card-title {
   font-size: 1.5rem;
   margin-top: 0;
   margin-bottom: 1rem;
@@ -340,7 +343,7 @@ main {
   color: transparent;
 }
 
-.card img {
+body:not(.cursos-page) .card img {
   border-radius: 16px; /* O usa 'inherit' si quieres que copie el del .card */
   width: 100%;
   height: auto;
@@ -483,4 +486,156 @@ main {
 .glow-effect:hover::after {
   opacity: 0.3;
   filter: blur(20px);
+}
+
+/*
+  ESTILOS DEL CARRITO DE COMPRAS
+*/
+#carrito-lista {
+  background: rgba(10, 10, 26, 0.95);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  border-radius: 12px;
+  max-height: 400px;
+  overflow-y: auto;
+  color: white !important;
+}
+
+#carrito-lista.show {
+  display: block !important;
+}
+
+#carrito-lista p {
+  color: white !important;
+}
+
+#carrito-items li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  color: white !important;
+}
+
+#carrito-items li span {
+  color: white !important;
+}
+
+#carrito-items li:last-child {
+  border-bottom: none;
+}
+
+#carrito-items li:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+
+#btn-carrito {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  transition: all 0.3s ease;
+}
+
+#btn-carrito:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+#contador {
+  background: var(--accent-gradient) !important;
+  border: 2px solid white;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.btn-outline-danger {
+  border-color: #dc3545;
+  color: #dc3545;
+  background: transparent;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-danger:hover {
+  background: #dc3545;
+  color: white;
+  transform: scale(1.05);
+}
+
+.btn-outline-secondary {
+  border-color: rgba(255, 255, 255, 0.3);
+  color: rgba(255, 255, 255, 0.7);
+  background: transparent;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.5);
+  color: white;
+}
+
+/* Animación para el carrito */
+@keyframes carritoPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+#btn-carrito:active {
+  animation: carritoPulse 0.3s ease;
+}
+
+/* Media query para ocultar el video en dispositivos móviles y tablets */
+@media (max-width: 1024px) {
+  .imagen_flotante {
+    display: none;
+  }
+  
+  /* Ajustar el layout para que el texto ocupe todo el ancho */
+  .col-lg-6.col-md-6.col-sm-12.inicio {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+  
+  /* Ajustar el padding del texto principal */
+  .texto1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+  
+  .texto2 {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+  
+  /* Ajustar el botón para que se vea mejor */
+  .btn-curso {
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+    display: block;
+  }
+}
+
+/* Media query específica para móviles pequeños */
+@media (max-width: 576px) {
+  .texto1 {
+    font-size: 2rem;
+  }
+  
+  .texto2 {
+    font-size: 0.9rem;
+  }
+  
+  .btn-curso {
+    max-width: 250px;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.9rem;
+  }
 }

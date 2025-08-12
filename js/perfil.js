@@ -328,55 +328,8 @@ function setupActionButtons() {
     });
 }
 
-// Función para inicializar el carrito (similar a cursos.html)
-function initializeCart() {
-    let carrito = [];
-    let total = 0;
-
-    function actualizarCarrito() {
-        const carritoItems = document.getElementById('carrito-items');
-        const contador = document.getElementById('contador');
-        const btnPago = document.getElementById('btn-pago');
-        carritoItems.innerHTML = '';
-        total = 0;
-
-        carrito.forEach(item => {
-            const li = document.createElement('li');
-            li.textContent = `${item.nombre} - $${item.precio}.00 MXN`;
-            carritoItems.appendChild(li);
-            total += item.precio;
-        });
-
-        if (carrito.length > 0) {
-            const totalLi = document.createElement('li');
-            totalLi.className = 'fw-bold mt-2';
-            totalLi.textContent = `Total: $${total}.00 MXN`;
-            carritoItems.appendChild(totalLi);
-            btnPago.style.display = 'block';
-        } else {
-            btnPago.style.display = 'none';
-        }
-
-        contador.textContent = carrito.length;
-    }
-
-    document.getElementById('btn-carrito').addEventListener('click', function () {
-        document.getElementById('carrito-lista').classList.toggle('show');
-    });
-
-    document.addEventListener('click', function (event) {
-        const carritoLista = document.getElementById('carrito-lista');
-        const btnCarrito = document.getElementById('btn-carrito');
-        if (!carritoLista.contains(event.target) && !btnCarrito.contains(event.target)) {
-            carritoLista.classList.remove('show');
-        }
-    });
-
-    document.getElementById('btn-pago').addEventListener('click', function () {
-        localStorage.setItem('totalPagar', total);
-        window.location.href = 'metodopago.html';
-    });
-}
+// El carrito ahora se maneja desde tilina_script.js
+// No es necesario inicializar el carrito aquí
 
 // Inicialización cuando el DOM esté cargado
 document.addEventListener('DOMContentLoaded', function () {

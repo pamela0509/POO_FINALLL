@@ -1,8 +1,8 @@
 // Datos de usuarios válidos
 const usuarios = [
     { correo: "admin@gmail.com", contrasena: "1234", rol: "admin" },
-    { correo: "estudiante@gmail.com", contrasena: "Temporal#123", rol: "estudiante" },
-    { correo: "profesor@gmail.com", contrasena: "Profe0sito", rol: "profesor" }
+    { correo: "estudiante@gmail.com", contrasena: "estudiante123", rol: "estudiante" },
+    { correo: "profesor@gmail.com", contrasena: "profesor123", rol: "profesor" }
 ];
 
 // Guardar sesión en localStorage
@@ -18,39 +18,22 @@ function obtenerSesion() {
 
 // Cerrar sesión (actualizada)
 function cerrarSesion() {
+    // Limpiar datos de sesión
     localStorage.removeItem('usuarioLogueado');
+    // Limpiar carrito al cerrar sesión
+    localStorage.removeItem('carrito');
+    localStorage.removeItem('totalPagar');
+    
+    // Mostrar mensaje de confirmación
+    alert('Sesión cerrada exitosamente');
+    
     // Redirigir a login después de cerrar sesión
     setTimeout(() => {
         window.location.href = 'login.html';
     }, 100);
 }
 
-// Redirigir según rol
-function redirigirSegunRol() {
-    const usuario = obtenerSesion();
-    if (!usuario) return;
 
-    const paginaActual = window.location.pathname.split('/').pop();
-
-    // Si ya está en la página correcta, no redirigir
-    if ((usuario.rol === 'admin' && paginaActual === 'admin.html') ||
-        (usuario.rol === 'estudiante' && paginaActual === 'perfil.html') ||
-        (usuario.rol === 'profesor' && paginaActual === 'profesor.html')) {
-        return;
-    }
-
-    switch (usuario.rol) {
-        case 'admin':
-            window.location.href = 'admin.html';
-            break;
-        case 'estudiante':
-            window.location.href = 'perfil.html';
-            break;
-        case 'profesor':
-            window.location.href = 'profesor.html';
-            break;
-    }
-}
 
 // Verificar sesión al cargar página (actualizada)
 function verificarSesion() {
@@ -140,53 +123,44 @@ function redirigirSegunRol() {
         return;
     }
 
-    // Redirigir según rol
-    switch(usuario.rol) {
-        case 'admin':
-            window.location.href = 'admin.html';
-            break;
-        case 'estudiante':
-            window.location.href = 'perfil.html';
-            break;
-        case 'profesor':
-            window.location.href = 'profesor.html';
-            break;
+    // Redirigir según rol con manejo de errores
+    try {
+        switch(usuario.rol) {
+            case 'admin':
+                window.location.href = './admin.html';
+                break;
+            case 'estudiante':
+                window.location.href = './perfil.html';
+                break;
+            case 'profesor':
+                window.location.href = './profesor.html';
+                break;
+            default:
+                console.error('Rol no reconocido:', usuario.rol);
+                window.location.href = './index.html';
+        }
+    } catch (error) {
+        console.error('Error al redirigir:', error);
+        // Fallback a la página principal
+        window.location.href = './index.html';
     }
 }
 
-// Configurar formulario de login
+// Configurar formulario de login (simplificado para otras páginas)
 function configurarLoginForm() {
-    const loginForm = document.getElementById('loginForm');
-    if (!loginForm) return;
-
-    loginForm.addEventListener('submit', function (e) {
-        e.preventDefault();
-
-        const correo = document.getElementById('usuario').value.trim();
-        const contrasena = document.getElementById('contrasena').value.trim();
-        const alerta = document.getElementById('alerta');
-
-        const usuarioValido = usuarios.find(u =>
-            u.correo === correo && u.contrasena === contrasena
-        );
-
-        if (usuarioValido) {
-            guardarSesion(usuarioValido);
-            redirigirSegunRol();
-        } else {
-            alerta.textContent = "Credenciales incorrectas";
-            alerta.classList.remove('d-none');
-        }
-    });
+    console.log('auth.js: configurarLoginForm llamado (login.html usa su propio sistema)');
+    // El login.html ahora tiene su propio sistema de autenticación
 }
 
 // Inicialización (actualizada)
 function inicializar() {
+    console.log('Inicializando sistema de autenticación...');
     verificarSesion();
     configurarLoginForm();
 
     // Asegurar que el navbar se actualice incluso si el DOM ya está cargado
     setTimeout(actualizarNavbar, 100);
+    console.log('Sistema de autenticación inicializado');
 }
 
 // Ejecutar inicialización cuando el DOM esté listo
